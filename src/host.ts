@@ -215,6 +215,8 @@ export function v2Host(context: Context): Host {
         });
     },
     async defaultJudgeModel() {
+      const selected = context.ui.model.current();
+      if (selected) return { providerID: selected.providerID, modelID: selected.modelID };
       const response = await context.client.model.default();
       return response.data ? { providerID: response.data.providerID, modelID: response.data.modelID } : undefined;
     },
