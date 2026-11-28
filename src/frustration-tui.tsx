@@ -129,7 +129,7 @@ export async function setupFrustration(host: Host): Promise<void> {
   const [models, setModels] = createSignal<JudgeModel[]>([]);
   const [model, setModel] = createSignal<JudgeModel>();
   const [job, setJob] = createSignal<JudgeJobStatus>(idleJudgeJob());
-  const [hideRegex, setHideRegex] = createSignal(true);
+  const [hideRegex, setHideRegex] = createSignal(false);
 
   let returnRoute: ReturnType<Host["current"]> | undefined;
   let scroller: ScrollBoxRenderable | undefined;
@@ -367,6 +367,7 @@ export async function setupFrustration(host: Host): Promise<void> {
               </text>
               <Chip label="change" active={false} th={th} onPick={() => void pickModel()} />
             </box>
+            <text fg={th().textMuted}>Use a model that follows JSON output. Free models often fail.</text>
             <Switch>
               <Match when={currentJob.state === "running"}>
                 <box flexDirection="row" gap={2}>
@@ -443,7 +444,17 @@ export async function setupFrustration(host: Host): Promise<void> {
 
     const tablePanel = () => {
       const rows = modelRows();
-      if (rows.length === 0) return null;
+      const hidden = mergedModels().length - rows.length;
+      if (rows.length === 0) {
+        if (hidden === 0) return null;
+        return (
+          <Panel title="Frustration by model" subtitle="share of user messages · f toggles regex-only rows" th={th}>
+            <text fg={th().textMuted}>
+              All {fmtInt(hidden)} rows are mostly regex. Press f to show them.
+            </text>
+          </Panel>
+        );
+      }
       const cellWidth = 8;
       const nameWidth = Math.max(16, width() - BODY_INSET - PANEL_CHROME - cellWidth * 5);
       const cell = (value: string) => value.padStart(cellWidth - 1) + " ";
@@ -479,8 +490,10 @@ export async function setupFrustration(host: Host): Promise<void> {
               );
             }}
           </For>
-          <Show when={mergedModels().length > rows.length}>
-            <text fg={th().textMuted}>… {fmtInt(mergedModels().length - rows.length)} more models</text>
+          <Show when={hidden > 0}>
+            <text fg={th().textMuted}>
+              … {fmtInt(hidden)} more models{hideRegex() ? " (press f to show regex-only rows)" : ""}
+            </text>
           </Show>
         </Panel>
       );
