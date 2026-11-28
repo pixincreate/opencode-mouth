@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [2.3.2] - 2026-11-29
+
+### Changed
+
+- The frustration dashboard shows the model table by default. When the regex filter hides rows, the page explains how to show them.
+- The judge defaults to the prompt's selected model and falls back to the host default. The judge panel notes that free models often fail JSON output.
+
 ## [2.3.1] - 2026-11-25
 
 ### Changed
