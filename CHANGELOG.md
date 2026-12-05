@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [2.3.3] - 2026-12-05
+
+### Fixed
+
+- The frustration dashboard groups Verda's DeepSeek V4.1 Flash and Kimi K3.1 Pro aliases with their canonical model revisions.
+
+### Changed
+
+- Updated OpenTUI Core, Solid, and Keymap together to 0.9.12 so the plugin uses one Core version.
+- Updated `@opencode/plugin` to 2.4.3, `@types/node` to 26.6.11, `@babel/core` to 8.1.4, and the GitHub release action to 3.0.5.
+
 ## [2.3.2] - 2026-11-29
 
 ### Changed
