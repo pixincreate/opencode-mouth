@@ -214,6 +214,24 @@ const row = (model: string, provider: string, messages = 1): FrustrationModelSta
   angry: 0,
 });
 
+test("mergeModelRows groups Verda aliases with their model revisions", () => {
+  const aliases = [
+    ["deepseek-4-1-flash-1017", "crofai", "deepseek-v4.1-flash", "deepseek/flash/4.1.0"],
+    ["kimi-k3-1-pro", "moonshotai", "kimi-k3.1-pro", "kimi/k3/3.1.0"],
+  ];
+  for (const [alias, provider, model, key] of aliases) {
+    const merged = mergeModelRows([
+      row(alias, "verda", 2),
+      row(model, provider, 3),
+      row(alias, "custom", 1),
+    ]);
+    const group = merged.find((entry) => entry.key === key);
+    assert.equal(group?.messages, 5);
+    assert.deepEqual(new Set(group.models), new Set([alias, model]));
+    assert.equal(merged.find((entry) => entry.key === alias)?.messages, 1);
+  }
+});
+
 test("mergeModelRows groups DeepSeek V4 Flash variants across providers", () => {
   const merged = mergeModelRows([
     row("deepseek-v4-flash-free", "opencode-zen"),
