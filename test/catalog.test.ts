@@ -138,6 +138,20 @@ test("classifyModel covers the other catalog classes", () => {
   assert.deepEqual(classifyModel("local", "some-random-model"), { modelClass: "unknown" });
 });
 
+test("classifyModel recognizes Amazon Ergo on its own and in Bedrock IDs", () => {
+  for (const model of ["ergo", "ergo-1.0", "global.amazon.ergo-1.0"]) {
+    assert.deepEqual(classifyModel("bedrock", model), { modelClass: "amazon", family: "ergo" });
+  }
+  assert.equal(classifyModel("custom", "ergonomic-1").modelClass, "unknown");
+});
+
+test("classifyModel distinguishes MiniMax M4 from M3", () => {
+  for (const model of ["MiniMax-M4", "minimax/minimax-m4"]) {
+    assert.deepEqual(classifyModel("custom", model), { modelClass: "minimax", family: "m4" });
+  }
+  assert.equal(classifyModel("custom", "MiniMax-M3").family, "m3");
+});
+
 test("classifyModel applies the reviewed upstream overrides", () => {
   assert.deepEqual(classifyModel("opencode-zen", "big-pickle"), { modelClass: "deepseek" });
   assert.deepEqual(classifyModel("umans", "umans-deepseek-v4-flash-0731"), {
@@ -212,6 +226,32 @@ const row = (model: string, provider: string, messages = 1): FrustrationModelSta
   annoyed: 0,
   atAssistant: 0,
   angry: 0,
+});
+
+test("mergeModelRows recognizes Xiaomi MiMo across providers without combining unversioned IDs", () => {
+  const alias = "xiaomi-mimo-v2-5";
+  for (const provider of ["venice", "custom"]) {
+    assert.deepEqual(classifyModel(provider, alias), { modelClass: "mimo", family: "v2" });
+  }
+  assert.equal(classifyModel("custom", "xiaomi-mimosa-v2-5").modelClass, "unknown");
+  const rows = mergeModelRows([row(alias, "venice"), row(alias, "custom"), row("mimo-v2-5", "xiaomi")]);
+  assert.deepEqual(rows.map(({ key, messages }) => [key, messages]), [[alias, 2], ["mimo-v2-5", 1]]);
+});
+
+test("mergeModelRows groups Databricks Claude with the same Anthropic revision", () => {
+  const alias = "databricks-claude-opus-5-5";
+  const model = "claude-opus-5-5";
+  const merged = mergeModelRows([
+    { ...row(alias, "databricks", 2), annoyed: 1 },
+    { ...row(model, "anthropic", 3), annoyed: 2 },
+  ]);
+  assert.equal(merged.length, 1);
+  assert.equal(merged[0].key, "anthropic/opus/5.5.0");
+  assert.equal(merged[0].messages, 5);
+  assert.equal(merged[0].annoyed, 3);
+  assert.deepEqual(merged[0].models, [alias, model]);
+  assert.deepEqual(classifyModel("custom", alias), classifyModel("anthropic", model));
+  assert.equal(classifyModel("custom", "databricks-claudette-opus-5-5").modelClass, "unknown");
 });
 
 test("mergeModelRows groups Verda aliases with their model revisions", () => {
