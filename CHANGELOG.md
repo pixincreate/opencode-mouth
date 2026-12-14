@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [2.3.4] - 2026-12-14
+
+### Changed
+
+- Updated OpenTUI Core, Solid, and Keymap together to 0.9.17.
+- Updated `@opencode/plugin` to 2.4.6 and `@babel/core` and `@babel/preset-typescript` to 8.1.5.
+
 ## [2.3.3] - 2026-12-05
 
 ### Fixed
