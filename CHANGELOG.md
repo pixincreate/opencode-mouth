@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [2.3.5] - 2026-12-14
+
+### Fixed
+
+- The frustration dashboard groups Databricks Claude with the matching Anthropic model revision.
+- The model catalog recognizes Amazon Ergo, MiniMax M4, and Xiaomi MiMo IDs across providers.
+
 ## [2.3.4] - 2026-12-14
 
 ### Changed

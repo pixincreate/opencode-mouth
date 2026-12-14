@@ -79,20 +79,21 @@ export const CLASS_RULES: readonly ClassRule[] = [
   },
   {
     name: "amazon",
-    bounded: ["nova", "titan"],
+    bounded: ["nova", "titan", "ergo"],
     namespace: [
     { token: "amazon", bounded: true },
     ],
     families: [
     { family: "nova", glob: "*nova*" },
     { family: "titan", glob: "*titan*" },
+    { family: "ergo", glob: "*ergo*" },
     ],
     revisions: [
     ],
   },
   {
     name: "anthropic",
-    bounded: ["anthropic", "claude"],
+    bounded: ["anthropic", "claude", "databricks-claude"],
     namespace: [
     { token: "anthropic", bounded: true },
     ],
@@ -246,7 +247,7 @@ export const CLASS_RULES: readonly ClassRule[] = [
   },
   {
     name: "mimo",
-    bounded: ["mimo"],
+    bounded: ["mimo", "xiaomi-mimo"],
     families: [
     { family: "v2", glob: "*mimo-v2*" },
     ],
@@ -263,6 +264,7 @@ export const CLASS_RULES: readonly ClassRule[] = [
     { family: "m1", glob: "*minimax-m1*" },
     { family: "m2", glob: "*minimax-m2*" },
     { family: "m3", glob: "*minimax-m3*" },
+    { family: "m4", glob: "*minimax-m4*" },
     ],
     revisions: [
     ],
@@ -384,7 +386,6 @@ export const OVERRIDES: readonly OverrideRule[] = [
   { provider: "kilo", model: "kimi-k2-thinking", logical: "moonshotai/kimi-k2-thinking", modelClass: "kimi" },
   { provider: "openrouter", model: "kimi-k2-thinking", logical: "moonshotai/kimi-k2-thinking", modelClass: "kimi" },
   { provider: "vercel-ai-gateway", model: "kimi-k2-thinking", logical: "moonshotai/kimi-k2-thinking", modelClass: "kimi" },
-  { provider: "venice", model: "xiaomi-mimo-v2-5", logical: "xiaomi-mimo-v2-5", modelClass: "mimo" },
   { model: "daybreak-blue-latest", logical: "daybreak-blue-latest", modelClass: "unknown", revision: "5.6.0", expiresAtMs: 1799712000000 },
   { model: "daybreak-red-latest", logical: "daybreak-red-latest", modelClass: "unknown", revision: "5.6.0", expiresAtMs: 1799712000000 },
   { model: "gpt-daybreak-blue-latest", logical: "gpt-daybreak-blue-latest", modelClass: "openai", revision: "5.6.0", expiresAtMs: 1799712000000 },
