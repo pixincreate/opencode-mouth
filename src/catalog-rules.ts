@@ -20,6 +20,7 @@ export interface FamilyRule {
 export interface RevisionRule {
   prefix: string;
   anywhere?: boolean;
+  collapsed?: boolean;
 }
 
 export interface ClassRule {
@@ -105,7 +106,7 @@ export const CLASS_RULES: readonly ClassRule[] = [
     { family: "mythos", glob: "*mythos*" },
     ],
     revisions: [
-    { prefix: "claude-", anywhere: true },
+    { prefix: "claude-", anywhere: true, collapsed: true },
     ],
   },
   {
@@ -161,6 +162,10 @@ export const CLASS_RULES: readonly ClassRule[] = [
     name: "gemini",
     bounded: ["gemini"],
     families: [
+    { family: "argon", glob: "*argon*" },
+    { family: "carbon", glob: "*carbon*" },
+    { family: "hydrogen", glob: "*hydrogen*" },
+    { family: "neon", glob: "*neon*" },
     { family: "lite", glob: "*flash-lite*", priority: 10 },
     { family: "flash", glob: "*flash*" },
     { family: "pro", glob: "*pro*" },
@@ -307,7 +312,7 @@ export const CLASS_RULES: readonly ClassRule[] = [
     ],
     revisions: [
     { prefix: "chatgpt-" },
-    { prefix: "gpt-", anywhere: true },
+    { prefix: "gpt-", anywhere: true, collapsed: true },
     { prefix: "o" },
     ],
   },
@@ -365,9 +370,11 @@ export const OVERRIDES: readonly OverrideRule[] = [
   { provider: "nanogpt", model: "Gemma-4-31B-Claude-4.6-Opus-Reasoning-Distilled", logical: "Gemma-4-31B-Claude-4.6-Opus-Reasoning-Distilled", modelClass: "anthropic", family: "opus" },
   { provider: "nanogpt", model: "Qwen3.5-27B-Claude-4.6-Opus-Reasoning-Distilled-Derestricted", logical: "Qwen3.5-27B-Claude-4.6-Opus-Reasoning-Distilled-Derestricted", modelClass: "anthropic", family: "opus" },
   { provider: "nanogpt", model: "Qwen3.5-27B-Claude-4.6-Opus-Reasoning-Distilled-Derestricted-Lite", logical: "Qwen3.5-27B-Claude-4.6-Opus-Reasoning-Distilled-Derestricted-Lite", modelClass: "anthropic", family: "opus" },
-  { provider: "deepseek", model: "deepseek-flash", modelClass: "deepseek", family: "flash", revision: "4.1.0" },
+  { provider: "deepseek", model: "deepseek-flash", logical: "deepseek-v4.1-flash-1017", modelClass: "deepseek", family: "flash", revision: "4.1.0" },
+  { provider: "deepseek", model: "deepseek-v4-flash", logical: "deepseek-v4.1-flash-1017", modelClass: "deepseek", family: "flash", revision: "4.1.0" },
+  { provider: "deepseek", model: "deepseek-v4-flash-vision-exp", logical: "deepseek-v4.1-flash-1017", modelClass: "deepseek", family: "flash", revision: "4.1.0" },
   { provider: "opencode-go", model: "deepseek-flash", modelClass: "deepseek", family: "flash", revision: "4.1.0" },
-  { provider: "verda", model: "deepseek-4-1-flash-1017", modelClass: "deepseek", family: "flash", revision: "4.1.0" },
+  { provider: "verda", model: "deepseek-4-1-flash-1017", logical: "deepseek-v4.1-flash-1017", modelClass: "deepseek", family: "flash", revision: "4.1.0" },
   { provider: "vercel-ai-gateway", model: "deepseek-v3.2-thinking", logical: "deepseek/deepseek-v3.2-thinking", modelClass: "deepseek" },
   { provider: "opencode-zen", model: "big-pickle", modelClass: "deepseek" },
   { provider: "umans", model: "umans-deepseek-v4-flash-0731", logical: "umans-deepseek-v4-flash-0731", modelClass: "deepseek" },
@@ -380,6 +387,8 @@ export const OVERRIDES: readonly OverrideRule[] = [
   { provider: "venice", model: "e2ee-gpt-oss-120b-p", logical: "e2ee-gpt-oss-120b-p", modelClass: "gpt-oss" },
   { provider: "venice", model: "e2ee-gpt-oss-20b-p", logical: "e2ee-gpt-oss-20b-p", modelClass: "gpt-oss" },
   { provider: "venice", model: "openai-gpt-oss-120b", logical: "openai-gpt-oss-120b", modelClass: "gpt-oss" },
+  { provider: "kimi-code", model: "k3.1-pro", logical: "kimi-k3.1-pro", modelClass: "kimi", family: "k3", revision: "3.1.0" },
+  { provider: "kimi-code-global", model: "k3.1-pro", logical: "kimi-k3.1-pro", modelClass: "kimi", family: "k3", revision: "3.1.0" },
   { glob: "*k3.1-pro", modelClass: "kimi", family: "k3", revision: "3.1.0" },
   { glob: "*k3.1-pro-highspeed", modelClass: "kimi", family: "k3", revision: "3.1.0" },
   { provider: "verda", model: "kimi-k3-1-pro", modelClass: "kimi", family: "k3", revision: "3.1.0" },

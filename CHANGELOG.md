@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [2.3.6] - 2026-12-21
+
+### Fixed
+
+- The frustration dashboard groups compact Claude and GPT revisions with their full forms.
+- The model catalog distinguishes the Argon, Carbon, Hydrogen, and Neon Gemini families.
+- The catalog maps the affected DeepSeek Flash and Kimi Code aliases to DeepSeek V4.1 Flash and Kimi K3.1 Pro.
+
+### Changed
+
+- Updated OpenTUI Core, Solid, and Keymap together to 0.9.18.
+- Updated `@opencode/plugin` to 2.6.3, Babel Core and the TypeScript preset to 8.1.8, and `@types/node` to 26.6.12.
+
 ## [2.3.5] - 2026-12-14
 
 ### Fixed

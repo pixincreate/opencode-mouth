@@ -270,7 +270,11 @@ function extractRevision(rule: ClassRule, bare: string): string | undefined {
     if (tail === undefined) continue;
     const digit = tail.search(/[0-9]/);
     if (digit < 0) return undefined;
-    const parsed = parseRevisionPrefix(tail.slice(digit));
+    const version = tail.slice(digit);
+    if (revisionRule.collapsed && /^[0-9]{2}(?![0-9a-z.])/.test(version)) {
+      return `${version[0]}.${version[1]}.0`;
+    }
+    const parsed = parseRevisionPrefix(version);
     return parsed ? formatRevision(parsed) : undefined;
   }
   return undefined;

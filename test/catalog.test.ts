@@ -23,6 +23,7 @@ test("classifyModel mirrors the DeepSeek taxonomy from upstream PR #14199", () =
     modelClass: "deepseek",
     family: "flash",
     revision: "4.1.0",
+    logicalId: "deepseek-v4.1-flash-1017",
   });
   assert.deepEqual(classifyModel("opencode-go", "deepseek-flash"), {
     modelClass: "deepseek",
@@ -86,6 +87,7 @@ test("classifyModel covers the other catalog classes", () => {
     modelClass: "kimi",
     family: "k3",
     revision: "3.1.0",
+    logicalId: "kimi-k3.1-pro",
   });
   assert.deepEqual(classifyModel("moonshotai", "kimi-k3.1-pro-highspeed"), {
     modelClass: "kimi",
@@ -226,6 +228,65 @@ const row = (model: string, provider: string, messages = 1): FrustrationModelSta
   annoyed: 0,
   atAssistant: 0,
   angry: 0,
+});
+
+test("mergeModelRows joins compact Claude and GPT revisions with their full forms", () => {
+  for (const [compact, full, key] of [
+    ["claude-opus-45", "claude-opus-4-5", "anthropic/opus/4.5.0"],
+    ["openai-gpt-52-codex", "gpt-5.2-codex", "openai/codex/5.2.0"],
+    ["gpt-35-turbo", "gpt-3.5-turbo", "openai/gpt/3.5.0"],
+  ]) {
+    const rows = mergeModelRows([row(compact, "custom"), row(full, "other")]);
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0].key, key);
+    assert.deepEqual(rows[0].models, [compact, full]);
+  }
+  assert.equal(classifyModel("custom", "gpt-52.1").revision, "52.1.0");
+  assert.equal(classifyModel("custom", "gpt-105").revision, "105.0.0");
+  assert.equal(classifyModel("custom", "gpt-35a").revision, undefined);
+  assert.equal(classifyModel("custom", "chatgpt-52").revision, "52.0.0");
+});
+
+test("mergeModelRows moves only the specified DeepSeek Flash aliases to V4.1", () => {
+  const aliases = [
+    row("deepseek-v4-flash", "deepseek"),
+    row("deepseek-v4-flash-vision-exp", "deepseek"),
+    row("deepseek-4-1-flash-1017", "verda"),
+  ];
+  for (const { provider, model } of aliases) {
+    assert.equal(classifyModel(provider, model).logicalId, "deepseek-v4.1-flash-1017");
+  }
+  const rows = mergeModelRows([
+    ...aliases,
+    row("deepseek-v4.1-flash", "custom"),
+    row("deepseek-v4-flash", "custom"),
+    row("deepseek-v4-flash-0731", "deepseek"),
+  ]);
+  assert.equal(rows.length, 2);
+  assert.equal(rows.find((r) => r.key === "deepseek/flash/4.1.0")?.messages, 4);
+  assert.equal(rows.find((r) => r.key === "deepseek/flash/4.0.0")?.messages, 2);
+});
+
+test("mergeModelRows keeps Gemini families separate and combines effort variants", () => {
+  const families = ["argon", "carbon", "hydrogen", "neon"];
+  const rows = mergeModelRows([
+    ...families.map((family) => row(`gemini-4-${family}`, "google")),
+    row("gemini-4-carbon-high", "custom"),
+  ]);
+  assert.equal(rows.length, 4);
+  for (const family of families) {
+    const merged = rows.find((r) => r.key === `gemini/${family}/4.0.0`);
+    assert.equal(merged?.messages, family === "carbon" ? 2 : 1);
+  }
+});
+
+test("classifyModel maps the exact Kimi Code aliases without changing other K3.1 routes", () => {
+  for (const provider of ["kimi-code", "kimi-code-global"]) {
+    assert.equal(classifyModel(provider, "k3.1-pro").logicalId, "kimi-k3.1-pro");
+  }
+  assert.equal(classifyModel("custom", "k3.1-pro").logicalId, undefined);
+  const fast = classifyModel("kimi-code", "k3.1-pro-highspeed");
+  assert.deepEqual(fast, { modelClass: "kimi", family: "k3", revision: "3.1.0" });
 });
 
 test("mergeModelRows recognizes Xiaomi MiMo across providers without combining unversioned IDs", () => {
