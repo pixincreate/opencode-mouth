@@ -280,6 +280,61 @@ test("mergeModelRows keeps Gemini families separate and combines effort variants
   }
 });
 
+test("mergeModelRows groups Gemini Helium with the Gemini 4 lineage", () => {
+  const rows = mergeModelRows([
+    row("gemini-helium", "google"),
+    row("gemini-4-helium", "custom"),
+    row("gemini-4-helium-high", "google"),
+  ]);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].key, "gemini/helium/4.0.0");
+  assert.deepEqual(rows[0].models, ["gemini-helium", "gemini-4-helium", "gemini-4-helium-high"]);
+  assert.equal(rows[0].messages, 3);
+  assert.equal(classifyModel("google", "gemini-helium").revision, "4.0.0");
+});
+
+test("classifyModel maps Sarvam aliases to their canonical model identities", () => {
+  assert.deepEqual(classifyModel("sarvam", "deepseekv4.1-flash-1017"), {
+    modelClass: "deepseek",
+    family: "flash",
+    revision: "4.1.0",
+    logicalId: "deepseek-v4.1-flash-1017",
+  });
+  assert.deepEqual(classifyModel("sarvam", "deepseekv4.1-flash-1017-interactive"), {
+    modelClass: "deepseek",
+    family: "flash",
+    revision: "4.1.0",
+    logicalId: "deepseek-v4.1-flash-1017",
+  });
+  assert.equal(
+    classifyModel("sarvam", "deepseekv4.1-flash-1214").logicalId,
+    "deepseek-v4.1-flash-1214",
+  );
+  assert.deepEqual(classifyModel("sarvam", "gemma4"), {
+    modelClass: "gemma",
+    revision: "4.0.0",
+    logicalId: "gemma-4-31b-it",
+  });
+  assert.deepEqual(classifyModel("sarvam", "glm5.3"), {
+    modelClass: "glm",
+    revision: "5.3.0",
+    logicalId: "glm-5.3",
+  });
+  assert.deepEqual(classifyModel("sarvam", "glm5.3-flash"), {
+    modelClass: "glm",
+    family: "flash",
+    revision: "5.3.0",
+    logicalId: "glm-5.3-flash",
+  });
+  assert.deepEqual(classifyModel("sarvam", "qwen38-27b"), {
+    modelClass: "qwen",
+    revision: "3.8.0",
+    logicalId: "qwen3.8-27b",
+  });
+  assert.deepEqual(classifyModel("custom", "qwen38-27b"), { modelClass: "qwen", revision: "38.0.0" });
+  assert.deepEqual(classifyModel("custom", "gemma4"), { modelClass: "gemma" });
+});
+
 test("classifyModel maps the exact Kimi Code aliases without changing other K3.1 routes", () => {
   for (const provider of ["kimi-code", "kimi-code-global"]) {
     assert.equal(classifyModel(provider, "k3.1-pro").logicalId, "kimi-k3.1-pro");
