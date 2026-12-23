@@ -164,6 +164,7 @@ export const CLASS_RULES: readonly ClassRule[] = [
     families: [
     { family: "argon", glob: "*argon*" },
     { family: "carbon", glob: "*carbon*" },
+    { family: "helium", glob: "*helium*" },
     { family: "hydrogen", glob: "*hydrogen*" },
     { family: "neon", glob: "*neon*" },
     { family: "lite", glob: "*flash-lite*", priority: 10 },
@@ -375,15 +376,22 @@ export const OVERRIDES: readonly OverrideRule[] = [
   { provider: "deepseek", model: "deepseek-v4-flash-vision-exp", logical: "deepseek-v4.1-flash-1017", modelClass: "deepseek", family: "flash", revision: "4.1.0" },
   { provider: "opencode-go", model: "deepseek-flash", modelClass: "deepseek", family: "flash", revision: "4.1.0" },
   { provider: "verda", model: "deepseek-4-1-flash-1017", logical: "deepseek-v4.1-flash-1017", modelClass: "deepseek", family: "flash", revision: "4.1.0" },
+  { provider: "sarvam", model: "deepseekv4.1-flash-1017", logical: "deepseek-v4.1-flash-1017", modelClass: "deepseek", family: "flash", revision: "4.1.0" },
+  { provider: "sarvam", model: "deepseekv4.1-flash-1017-interactive", logical: "deepseek-v4.1-flash-1017", modelClass: "deepseek", family: "flash", revision: "4.1.0" },
+  { provider: "sarvam", model: "deepseekv4.1-flash-1214", logical: "deepseek-v4.1-flash-1214", modelClass: "deepseek", family: "flash", revision: "4.1.0" },
   { provider: "vercel-ai-gateway", model: "deepseek-v3.2-thinking", logical: "deepseek/deepseek-v3.2-thinking", modelClass: "deepseek" },
   { provider: "opencode-zen", model: "big-pickle", modelClass: "deepseek" },
   { provider: "umans", model: "umans-deepseek-v4-flash-0731", logical: "umans-deepseek-v4-flash-0731", modelClass: "deepseek" },
   { provider: "umans", model: "umans-deepseek-v4-flash-0731-lab", logical: "umans-deepseek-v4-flash-0731-lab", modelClass: "deepseek" },
   { provider: "venice", model: "e2ee-deepseek-v4-flash", logical: "e2ee-deepseek-v4-flash", modelClass: "deepseek" },
+  { model: "gemini-helium", modelClass: "gemini", family: "helium", revision: "4.0.0" },
+  { provider: "sarvam", model: "gemma4", logical: "gemma-4-31b-it", modelClass: "gemma", revision: "4.0.0" },
   { provider: "umans", model: "umans-glm-5.3-flash-lab", modelClass: "glm" },
   { provider: "abliteration", model: "abliterated-model-large-v2", modelClass: "glm", revision: "5.3.0" },
   { provider: "abliteration", model: "abliterated-model-large", modelClass: "glm", revision: "5.2.0" },
   { provider: "abliteration", model: "abliterated-model", modelClass: "glm" },
+  { provider: "sarvam", model: "glm5.3", logical: "glm-5.3", modelClass: "glm", revision: "5.3.0" },
+  { provider: "sarvam", model: "glm5.3-flash", logical: "glm-5.3-flash", modelClass: "glm", family: "flash", revision: "5.3.0" },
   { provider: "venice", model: "e2ee-gpt-oss-120b-p", logical: "e2ee-gpt-oss-120b-p", modelClass: "gpt-oss" },
   { provider: "venice", model: "e2ee-gpt-oss-20b-p", logical: "e2ee-gpt-oss-20b-p", modelClass: "gpt-oss" },
   { provider: "venice", model: "openai-gpt-oss-120b", logical: "openai-gpt-oss-120b", modelClass: "gpt-oss" },
@@ -420,6 +428,7 @@ export const OVERRIDES: readonly OverrideRule[] = [
   { provider: "venice", model: "e2ee-qwen3-6-35b-a3b", logical: "e2ee-qwen3-6-35b-a3b", modelClass: "qwen" },
   { provider: "venice", model: "e2ee-qwen3-6-35b-a3b-uncensored-p", logical: "e2ee-qwen3-6-35b-a3b-uncensored-p", modelClass: "qwen" },
   { provider: "venice", model: "e2ee-qwen3-vl-30b-a3b-p", logical: "e2ee-qwen3-vl-30b-a3b-p", modelClass: "qwen" },
+  { provider: "sarvam", model: "qwen38-27b", logical: "qwen3.8-27b", modelClass: "qwen", revision: "3.8.0" },
 ];
 
 export const COLLAPSE: {
